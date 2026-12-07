@@ -197,7 +197,7 @@ denies Bash commands which would write a secret into the agent's context —
 before they run, even in `bypassPermissions` mode:
 
 ```bash
-./install.sh        # installs with-secrets + the guard hook (idempotent)
+scripts/install.sh  # installs with-secrets + the guard hook (idempotent)
 ```
 
 Blocked: cleartext keychain reads (`security ... -w`), keychain reads through

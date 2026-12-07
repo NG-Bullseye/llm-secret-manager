@@ -2,16 +2,16 @@
 #
 # Installs with-secrets and the PreToolUse guard hook.
 #
-#   ./install.sh                       into ~/.local/bin and ~/.claude
-#   PREFIX=~/bin ./install.sh          different location for with-secrets
-#   CLAUDE_CONFIG_DIR=... ./install.sh non-standard Claude Code config dir
+#   scripts/install.sh                       into ~/.local/bin and ~/.claude
+#   PREFIX=~/bin scripts/install.sh          different location for with-secrets
+#   CLAUDE_CONFIG_DIR=... scripts/install.sh non-standard Claude Code config dir
 #
 # Idempotent: running it repeatedly does not create a duplicate hook entry and
 # leaves unrelated hooks in settings.json untouched.
 
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PREFIX="${PREFIX:-$HOME/.local/bin}"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 HOOK_DIR="$CLAUDE_DIR/hooks"
@@ -34,7 +34,7 @@ command -v jq >/dev/null || die "jq is missing (brew install jq)"
 
 # --- with-secrets ---
 mkdir -p "$PREFIX"
-install -m 0755 "$SCRIPT_DIR/bin/with-secrets" "$PREFIX/with-secrets"
+install -m 0755 "$REPO_DIR/bin/with-secrets" "$PREFIX/with-secrets"
 say "installed: $PREFIX/with-secrets"
 
 case ":$PATH:" in
@@ -44,7 +44,7 @@ esac
 
 # --- hook ---
 mkdir -p "$HOOK_DIR"
-install -m 0755 "$SCRIPT_DIR/hooks/guard-secrets.sh" "$HOOK_DIR/guard-secrets.sh"
+install -m 0755 "$REPO_DIR/hooks/guard-secrets.sh" "$HOOK_DIR/guard-secrets.sh"
 say "installed: $HOOK_DIR/guard-secrets.sh"
 
 # --- settings.json ---

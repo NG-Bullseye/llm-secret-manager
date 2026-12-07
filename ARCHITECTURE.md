@@ -27,7 +27,7 @@ Flow: ein Agent ruft `nv`/`bwv` direkt oder über den MCP-Server `mcp/nv-mcp.py`
 ## Schnittstellen
 
 - MCP-Tools: fünf `secret_*` (Keychain) + fünf `bw_*` (Bitwarden), bewusst kein `secret_get` (mcp/nv-mcp.py:14 `no secret_get`).
-- macOS LaunchAgent-Vorlage `launchd/com.llm-secret-manager.mcp.plist.template`; Installation `install.sh`.
+- macOS LaunchAgent-Vorlage `launchd/com.llm-secret-manager.mcp.plist.template`; Installation `scripts/install.sh` (Rückbau `scripts/uninstall.sh`).
 - Tests: `test/run-tests.sh`.
 
 ## Standard: Deep Modules + Flow
