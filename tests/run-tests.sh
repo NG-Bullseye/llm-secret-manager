@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# Tests hooks/guard-secrets.sh against test/cases.tsv.
+# Tests hooks/guard-secrets.sh against tests/cases.tsv.
 #
-#   bash test/run-tests.sh
+#   bash tests/run-tests.sh
 #
 # The cases live in a data file rather than in this script on purpose: when the
 # script is started through a Bash tool under an active guard hook, literal test

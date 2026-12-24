@@ -2,7 +2,7 @@
 #
 # Tests bin/bwv-redact.py with a synthetic value.
 #
-#   bash test/bwv-redact-test.sh
+#   bash tests/bwv-redact-test.sh
 #
 # Deliberately vault-free: the redaction path is the one piece of bwv that can
 # be exercised without unlocking anything, and a test that needs a real secret

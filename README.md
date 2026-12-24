@@ -205,7 +205,7 @@ interpreters (`keyring.get_password`, …), full environment dumps
 (`env`/`printenv`), `echo`/`printf` of secret-looking variables — including
 the sneaky `${VAR:-fallback}`, which returns the *value* when set. Still
 allowed: injection without printing (`nv run`, `with-secrets`) and existence
-checks via `${#VAR}`. Test suite: `test/run-tests.sh`.
+checks via `${#VAR}`. Test suite: `tests/run-tests.sh`.
 
 `bin/with-secrets` is the standalone injector for pre-existing secrets
 (`with-secrets VAR=service -- cmd`, plus `--check` to verify presence by
